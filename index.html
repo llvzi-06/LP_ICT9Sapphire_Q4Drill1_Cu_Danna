@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PA</title>
+
+    <style>
+        body{ font-family: 'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;
+         text-align: center;
+         margin-top: 80px;
+         background-color: rgb(81, 69, 53);
+
+        }
+        
+        .container{
+            background-color: rgb(120, 108, 92);
+            padding: 20px;
+            width: 300px;
+            margin:auto;
+            border: 1px solid rgb(56, 51, 38)
+        }
+          input{
+            padding: 6px;
+            width: 80%;
+            margin-bottom: 10px;
+            border: 1px solid rgb(56, 51, 38);}
+            
+         button{ 
+            padding: 8px 15px;
+            background-color: rgb(100, 91, 78);
+        
+         }
+
+         output{
+            margin-top: 15px;
+            text-align: left;
+         }
+
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h2> Energy Consumption Classifier </h2>
+        <input type="number" id="amount" placeholder="Enter energy consumption amount">
+        <br>
+        <button onclick="evaluateAmount()"> Classify </button>
+        <div class="output">
+            <p id="status"> </p>
+            <p id="grade">  </p>
+        </div>
+    </div>
+    
+    <script>
+      function evaluateAmount(){
+        var energyAmount = document.getElementById("amount").value;
+        var consumerGrade;
+
+        if(energyAmount === "") {alert("Please enter an energy consumption amount."); return;
+
+        }
+
+        energyAmount = Number(energyAmount);
+       
+    
+        if(energyAmount >= 0 && energyAmount <= 100){
+            consumerGrade = "Lifeline Consumer";
+        }
+        else if(energyAmount > 100 && energyAmount <= 200){
+            consumerGrade = "Low Consumer";
+        }
+        else if(energyAmount >= 201 && energyAmount <= 500){
+            consumerGrade = "Average Consumer";
+        }
+        else if(energyAmount > 500 && energyAmount <= 1000){
+            consumerGrade = "High Consumer";
+        }
+        else{
+            consumerGrade = "Excessive Consumer";
+        }
+
+        var consumptionRemark ="";
+        switch(consumerGrade){
+            case "Lifeline Consumer":
+                consumptionRemark = "Remark: Congratulations! You are a lifeline consumer.";
+                break;
+            case "Low Consumer":
+                consumptionRemark = "Remark: Good job! You are a low consumer.";
+                break;
+            case "Average Consumer":
+                consumptionRemark = "Remark: You are an average consumer.";
+                break;
+            case "High Consumer":
+                consumptionRemark = "Remark: You are a high consumer.";
+                break;
+    
+            default:
+                consumptionRemark = "Remark: You are an excessive consumer. Please consider reducing your energy consumption.";
+                break;
+        }
+
+        document.getElementById("grade").innerHTML = consumerGrade + " " + consumptionRemark;
+
+      }
+
+
+    </script>
+
+
+</body>
+</html>
